@@ -926,16 +926,20 @@ public class MonsterMetrics {
 		Print simple report of parity battle stats.
 	*/
 	private void printQuickBattleStats() {
-		System.out.println("Monster\tEHD\tBLM\tWin Ratio\tAvg Turns");
+		//System.out.println("Monster\tEHD\tBLM\tWin Ratio\tAvg Turns");
+		MonsterDatabase db = MonsterDatabase.getInstance();
+		int nameWidth = db.getMaxNameLength();
+		System.out.printf("%-" + nameWidth + "s", "Monster");
+		System.out.println(" EHD  BLM AvgTurns WinPct");
 		if (spotlightMonster == null) {
-			for (Monster m: MonsterDatabase.getInstance()) {
+			for (Monster m: db) {
 				if (!m.hasUndefinedEHD()) {
-					printQuickBattleStats(m);
+					printQuickBattleStats(m, nameWidth);
 				}
 			}
 		}
 		else {
-			printQuickBattleStats(spotlightMonster);
+			printQuickBattleStats(spotlightMonster, nameWidth);
 		}
 		System.out.println();
 	}
@@ -943,7 +947,7 @@ public class MonsterMetrics {
 	/**
 		Print simple parity battle stats for one monster.
 	*/
-	private void printQuickBattleStats(Monster monster) {
+	private void printQuickBattleStats(Monster monster, int nameWidth) {
 
 		// Get stats
 		int ftrLevel = Math.min(monster.getEHD(), MAX_LEVEL);
@@ -951,11 +955,10 @@ public class MonsterMetrics {
 		int bestLevelMatch = getBestLevelMatch(monster);
 
 		// Print stats
-		System.out.println(monster.getRace()
-			+ "\t" + monster.getEHD()
-			+ "\t" + bestLevelMatch
-			+ "\t" + stats.winRatio
-			+ "\t" + stats.avgTurns);
+		System.out.printf("%-" + nameWidth + "s", monster.getRace());
+		System.out.printf(" %3d  %3d  %4d    %3d\n",
+			monster.getEHD(), bestLevelMatch, 
+			(int) stats.avgTurns, (int)(stats.winRatio * 100));
 	}
 
 	/**

@@ -31,6 +31,9 @@ public class MonsterDatabase implements Iterable<Monster> {
 	
 	/** List of Monster records. */
 	private List<Monster> monsterList;
+	
+	/** Maximum length of any monster name. */
+	private int maxNameLength;
 
 	//--------------------------------------------------------------------------
 	//  Constructors
@@ -46,6 +49,7 @@ public class MonsterDatabase implements Iterable<Monster> {
 		for (int i = 1; i < table.length; i++) {
 			monsterList.add(new Monster(table[i]));
 		}
+		setMaxNameLength();
 	}
 
 	//--------------------------------------------------------------------------
@@ -100,6 +104,26 @@ public class MonsterDatabase implements Iterable<Monster> {
 	*/
 	public static void setDatabaseFilename(String filename) {
 		monsterFile = filename;	
+	}
+
+	/**
+		Set the maximum monster name length.
+	*/
+	private void setMaxNameLength() {
+		maxNameLength = 0;
+		for (Monster m: monsterList) {
+			int length = m.getRace().length();
+			if (maxNameLength < length) {
+				maxNameLength = length;
+			}
+		}
+	}
+
+	/**
+		Get the maximum monster name length.
+	*/
+	public int getMaxNameLength() {
+		return maxNameLength;	
 	}
 
 	/**
